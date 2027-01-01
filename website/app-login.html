@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Ultimate Fighters 1 sign-in</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#10122a;color:#fff;font:18px system-ui,sans-serif;text-align:center;padding:16px}button,a{font:600 18px system-ui;border:0;border-radius:12px;padding:14px 22px;background:#e8b423;color:#111;text-decoration:none}[hidden]{display:none}</style>
+<h2>Ultimate Fighters 1</h2><p id="m">Sign in to save your progress.</p><button id="b">Continue with Google</button><a id="r" hidden>Return to game</a>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const state=new URLSearchParams(location.search).get('s')||'';
+if(!/^[a-f0-9]{32}$/.test(state)){b.hidden=true;m.textContent='Open this page from the Continue with Google button inside the app.'}
+else{firebase.initializeApp({apiKey:"AIzaSyDAWQhLleE9Z_KZWY0BHOuoFZK8Tn4tiww",authDomain:"project-ascension-64370.firebaseapp.com",projectId:"project-ascension-64370",storageBucket:"project-ascension-64370.firebasestorage.app",messagingSenderId:"427284164824",appId:"1:427284164824:web:cb0c9a827e6204c2a3a7ad"});
+b.onclick=async()=>{const g=new firebase.auth.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});
+ try{const res=await firebase.auth().signInWithPopup(g);
+  r.href='intent://auth?state='+state+'&token='+encodeURIComponent(res.credential.idToken)+'#Intent;scheme=ultimatefighters;package=app.ascension;end';
+  b.hidden=true;r.hidden=false;m.textContent='Signed in. Tap below to go back.';await firebase.auth().signOut()}
+ catch(e){m.textContent='Sign-in failed: '+(e.code||e.message)}}}
+</script>
